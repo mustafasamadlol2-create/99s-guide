@@ -1,0 +1,257 @@
+.focus-immersive-layer {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #000;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: none;
+  animation: focus-immersive-layer-in 260ms cubic-bezier(.22,1,.36,1) both;
+}
+
+.focus-immersive-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+
+.focus-immersive-atmosphere::before {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(34, 78, 160, 0.09) 0%, rgba(8, 24, 58, 0.04) 26%, transparent 52%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.016), transparent 35%);
+  content: "";
+  animation: focus-immersive-atmosphere-drift 14s ease-in-out infinite alternate;
+  transform: translateZ(0);
+}
+
+.focus-immersive-breath {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.focus-immersive-breath--outer {
+  width: min(70vw, 940px);
+  background: radial-gradient(circle, rgba(61, 111, 214, 0.045), rgba(24, 50, 104, 0.015) 44%, transparent 72%);
+  filter: blur(34px);
+  animation: focus-immersive-breathe 9s cubic-bezier(.45,0,.55,1) infinite;
+}
+
+.focus-immersive-breath--inner {
+  width: min(42vw, 590px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.022), transparent 68%);
+  filter: blur(18px);
+  animation: focus-immersive-breathe 9s cubic-bezier(.45,0,.55,1) 1.35s infinite reverse;
+}
+
+.focus-immersive-clock-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(22px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(22px, env(safe-area-inset-left));
+}
+
+.focus-immersive-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    "Inter",
+    system-ui,
+    sans-serif;
+  font-size: clamp(90px, 18.25vw, 300px);
+  line-height: 0.94;
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  color: #f7f7f9;
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.54),
+    0 0 34px rgba(64, 112, 205, 0.075);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-synthesis: none;
+  user-select: none;
+  animation: focus-immersive-clock-in 470ms cubic-bezier(.22,1,.36,1) both;
+}
+
+.focus-immersive-number-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-immersive-digit-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 0.98em;
+  overflow: hidden;
+  vertical-align: middle;
+  contain: layout paint;
+}
+
+.focus-immersive-digit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform, opacity, filter;
+}
+
+.focus-immersive-digit--incoming {
+  animation: focus-immersive-digit-in 380ms cubic-bezier(.22,1,.36,1) both;
+}
+
+.focus-immersive-digit--outgoing {
+  animation: focus-immersive-digit-out 330ms cubic-bezier(.4,0,.2,1) both;
+}
+
+.focus-immersive-colon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.38em;
+  margin-inline: 0.01em;
+  transform: translateY(-0.025em);
+  opacity: 0.9;
+  animation: focus-immersive-colon-breathe 3.4s ease-in-out infinite;
+}
+
+.focus-immersive-layer.is-paused .focus-immersive-clock {
+  color: #f3c96c;
+  text-shadow: 0 0 30px rgba(243, 201, 108, 0.11);
+}
+
+.focus-immersive-layer.is-paused .focus-immersive-colon,
+.focus-immersive-layer.is-paused .focus-immersive-breath,
+.focus-immersive-layer.is-paused .focus-immersive-atmosphere::before {
+  animation-play-state: paused;
+}
+
+@keyframes focus-immersive-layer-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes focus-immersive-clock-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(7px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes focus-immersive-digit-in {
+  0% {
+    opacity: 0.34;
+    transform: translate3d(0, 23%, 0) scale(0.985);
+    filter: blur(3px);
+  }
+  58% {
+    opacity: 1;
+    filter: blur(0.25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes focus-immersive-digit-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -22%, 0) scale(0.985);
+    filter: blur(3px);
+  }
+}
+
+@keyframes focus-immersive-colon-breathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes focus-immersive-breathe {
+  0%, 100% { opacity: 0.44; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 0.82; transform: translate(-50%, -50%) scale(1.055); }
+}
+
+@keyframes focus-immersive-atmosphere-drift {
+  0% { transform: translate3d(-0.9%, -0.55%, 0) scale(0.995); opacity: 0.8; }
+  100% { transform: translate3d(0.9%, 0.65%, 0) scale(1.018); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .focus-immersive-clock {
+    font-size: clamp(72px, 21vw, 182px);
+    letter-spacing: -0.048em;
+  }
+
+  .focus-immersive-breath--outer {
+    width: min(103vw, 740px);
+  }
+
+  .focus-immersive-breath--inner {
+    width: min(70vw, 500px);
+  }
+}
+
+@media (max-width: 480px) {
+  .focus-immersive-clock {
+    font-size: clamp(64px, 23vw, 122px);
+    letter-spacing: -0.042em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-immersive-layer,
+  .focus-immersive-clock,
+  .focus-immersive-atmosphere::before,
+  .focus-immersive-breath,
+  .focus-immersive-colon,
+  .focus-immersive-digit {
+    animation: none !important;
+  }
+}
